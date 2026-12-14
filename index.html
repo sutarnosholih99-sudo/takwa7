@@ -1,0 +1,331 @@
+# takwa7
+]
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local ServerScriptService = game:GetService("ServerScriptService")
+local StarterPlayer = game:GetService("StarterPlayer")
+local StarterPlayerScripts = StarterPlayer:WaitForChild("StarterPlayerScripts")
+local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
+local BadgeService = game:GetService("BadgeService")
+local TweenService = game:GetService("TweenService")
+local Workspace = game:GetService("Workspace")
+
+-- =================================================================================
+-- BAGIAN 1: DATA MATERI & SOAL (AKURAT SESUAI KURIKULUM PAI SMP KELAS VII)
+-- =================================================================================
+
+local ModuleScriptSource = [[
+local GameData = {}
+
+GameData.Title = "TAQWA ADVENTURE: THE JOURNEY TO BECOME A BETTER MUSLIM"
+
+GameData.Materials = {
+Level1 = {
+Title = "LEVEL 1: GATE OF TAQWA (Pengertian Takwa)",
+NPCName = "Ustaz Ahmad",
+Intro = "Assalamu'alaikum warahmatullahi wabarakatuh, Ananda! Selamat datang di Gerbang Takwa. Takwa adalah sikap menjaga diri dengan menjalankan segala perintah Allah Swt. dan menjauhi larangan-Nya dengan penuh kesadaran dan keikhlasan.",
+Summary = "Takwa berarti membentengi diri dari siksa Allah dengan melaksanakan perintah-Nya (seperti salat, jujur, berbakti kepada orang tua) dan menjauhi larangan-Nya.",
+Symbols = {
+{Id = 1, Name = "Melaksanakan Salat", Desc = "Tiang agama dan kewajiban utama seorang Muslim.", Color = Color3.fromRGB(46, 204, 113)},
+{Id = 2, Name = "Jujur Ketika Berbicara", Desc = "Berkata sesuai kenyataan dan tidak berbohong.", Color = Color3.fromRGB(52, 152, 219)},
+{Id = 3, Name = "Menghormati Orang Tua", Desc = "Birrul walidain, patuh dan santun kepada ayah ibu.", Color = Color3.fromRGB(241, 196, 15)},
+{Id = 4, Name = "Membantu Teman", Desc = "Tolong-menolong dalam kebaikan dan ketakwaan.", Color = Color3.fromRGB(155, 89, 182)},
+{Id = 5, Name = "Menjauhi Perbuatan Buruk", Desc = "Meninggalkan maksiat, mencela, dan menyakiti orang lain.", Color = Color3.fromRGB(230, 126, 34)}
+},
+Quiz = {
+{
+Q = "Apakah pengertian takwa secara istilah yang benar?",
+Options = {
+"Menjalankan perintah Allah Swt. dan menjauhi larangan-Nya dengan ikhlas",
+"Hanya beribadah di masjid sepanjang hari tanpa bekerja",
+"Berbuat baik hanya ketika dilihat oleh guru dan teman",
+"Menghafal seluruh kitab tanpa mengamalkannya"
+},
+Answer = 1,
+Explanation = "Takwa adalah menjaga diri dengan menjalankan perintah Allah Swt. dan menjauhi larangan-Nya dengan penuh kesadaran dan keikhlasan."
+},
+{
+Q = "Manakah di bawah ini yang merupakan contoh perilaku takwa di sekolah?",
+Options = {
+"Menyontek saat ulangan agar mendapat nilai bagus",
+"Berkata jujur kepada guru dan membantu teman yang kesusahan",
+"Meninggalkan salat Zuhur karena asyik bermain",
+"Mengejek teman yang berbeda pendapat"
+},
+Answer = 2,
+Explanation = "Berkata jujur dan membantu teman dalam kebaikan adalah wujud nyata dari sifat takwa."
+},
+{
+Q = "Bagaimana sikap hati yang benar saat menjalankan perintah Allah Swt.?",
+Options = {
+"Terpaksa karena takut dimarahi orang tua",
+"Ingin dipuji sebagai anak paling saleh",
+"Penuh kesadaran dan keikhlasan karena Allah Swt.",
+"Ragu-ragu dan mengeluh"
+},
+Answer = 3,
+Explanation = "Ketakwaan sejati harus dilandasi kesadaran diri dan keikhlasan semata-mata mengharap rida Allah Swt."
+}
+}
+},
+
+Level2 = {
+    Title = "LEVEL 2: QURAN KNOWLEDGE TEMPLE (QS. Ali Imran: 102)",
+    NPCName = "Ustazah Fatimah",
+    Arabic = "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ حَقَّ تُقَاتِهِ وَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ",
+    Translation = "Wahai orang-orang yang beriman! Bertakwalah kepada Allah sebenar-benar takwa kepada-Nya dan janganlah kamu mati kecuali dalam keadaan Muslim.",
+    Reference = "(QS. Ali Imran: 102)",
+    Points = {
+        "1. Allah memerintahkan orang-orang yang beriman untuk bertakwa.",
+        "2. Takwa harus dilakukan dengan sungguh-sungguh (sebenar-benar takwa).",
+        "3. Seorang Muslim hendaknya menjaga keimanan dan keislamannya sampai akhir hayat.",
+        "4. Takwa diwujudkan melalui ketaatan penuh kepada Allah Swt."
+    },
+    PuzzlePieces = {
+        "Wahai orang-orang yang beriman!",
+        "Bertakwalah kepada Allah sebenar-benar takwa kepada-Nya",
+        "dan janganlah kamu mati",
+        "kecuali dalam keadaan Muslim."
+    },
+    Quiz = {
+        {
+            Q = "Kepada siapakah seruan dalam QS. Ali Imran ayat 102 ditujukan?",
+            Options = {
+                "Orang-orang yang beriman (يَا أَيُّهَا الَّذِينَ آمَنُوا)",
+                "Para malaikat di langit",
+                "Seluruh makhluk di lautan",
+                "Orang-orang yang ingkar"
+            },
+            Answer = 1,
+            Explanation = "Ayat ini diawali dengan 'Yaa ayyuhalladziina aamanuu' yang artinya Wahai orang-orang yang beriman."
+        },
+        {
+            Q = "Apa pesan utama di akhir QS. Ali Imran ayat 102?",
+            Options = {
+                "Perintah mengumpulkan harta sebanyak-banyaknya",
+                "Larangan bepergian jauh",
+                "Janganlah kamu mati kecuali dalam keadaan Muslim (husnul khatimah)",
+                "Perintah membangun gedung yang tinggi"
+            },
+            Answer = 3,
+            Explanation = "'Walaa tamuutunna illaa wa antum muslimuun' berarti janganlah kamu mati kecuali dalam keadaan berserah diri (Muslim)."
+        }
+    }
+},
+
+Level3 = {
+    Title = "LEVEL 3: BRIDGE OF WISDOM (QS. Luqman: 33)",
+    NPCName = "Syekh Luqman",
+    Arabic = "يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمْ وَاخْشَوْا يَوْمًا لَا يَجْزِي وَالِدٌ عَنْ وَلَدِهِ وَلَا مَوْلُودٌ هُوَ جَازٍ عَنْ وَالِدِهِ شَيْئًا ۚ إِنَّ وَعْدَ اللَّهِ حَقٌّ ۖ فَلَا تَغُرَّنَّكُمُ الْحَيَاةُ الدُّنْيَا وَلَا يَغُرَّنَّكُمْ بِاللَّهِ الْغَرُورُ",
+    Translation = "Wahai manusia! Bertakwalah kepada Tuhanmu dan takutlah pada hari yang (ketika itu) seorang bapak tidak dapat menolong anaknya, dan seorang anak tidak dapat (pula) menolong bapaknya sedikit pun. Sungguh, janji Allah pasti benar, maka janganlah sekali-kali kamu teperdaya oleh kehidupan dunia, dan jangan sampai kamu teperdaya oleh penipu dalam (menaati) Allah.",
+    Reference = "(QS. Luqman: 33)",
+    Points = {
+        "1. Perintah bertakwa dalam ayat ini ditujukan kepada seluruh umat manusia.",
+        "2. Pada hari kiamat, setiap manusia bertanggung jawab atas amal perbuatannya sendiri.",
+        "3. Kehidupan dunia bersifat sementara, sedangkan akhirat kekal selamanya.",
+        "4. Janji Allah tentang hari akhir adalah pasti benar.",
+        "5. Manusia tidak boleh terlena oleh kesenangan dunia maupun tipu daya setan (Al-Gharur)."
+    },
+    Bridges = {
+        {
+            BridgeNum = 1,
+            Scenario = "Situasi 1: Saat ujian PAI berlangsung, teman akrabmu meminta jawaban karena ia lupa belajar semalam. Apa tindakan takwamu?",
+            Choices = {
+                {Text = "Menolak dengan santun dan tetap mengerjakan ujian dengan jujur", Correct = true, Feedback = "MasyaAllah! Jujur adalah cerminan takut kepada Allah, karena di akhirat setiap orang menanggung amalnya sendiri."},
+                {Text = "Memberikan contekan diam-diam agar dianggap setia kawan", Correct = false, Feedback = "Kurang tepat. Membantu dalam kecurangan bukanlah ketakwaan. Coba lagi!"}
+            }
+        },
+        {
+            BridgeNum = 2,
+            Scenario = "Situasi 2: Kamu sedang asyik bermain game bersama teman, tiba-tiba terdengar suara azan berkumandang. Apa sikapmu?",
+            Choices = {
+                {Text = "Segera menghentikan permainan, berwudu, dan melaksanakan salat tepat waktu", Correct = true, Feedback = "Hebat! Kamu tidak terpedaya oleh kesenangan dunia yang sementara."},
+                {Text = "Melanjutkan permainan sampai selesai meskipun waktu salat hampir habis", Correct = false, Feedback = "Hati-hati! QS. Luqman: 33 mengingatkan agar kita tidak terpedaya oleh kehidupan dunia. Coba lagi!"}
+            }
+        },
+        {
+            BridgeNum = 3,
+            Scenario = "Situasi 3: Kamu menemukan dompet berisi uang di halaman sekolah dan tidak ada orang yang melihat. Apa yang kamu lakukan?",
+            Choices = {
+                {Text = "Mengambil uangnya untuk jajan di kantin", Correct = false, Feedback = "Ingat, Allah Maha Melihat dan janji hari pembalasan itu benar. Ayo pilih sikap yang amanah!"},
+                {Text = "Menyerahkannya kepada guru piket atau bagian kesiswaan agar diumumkan", Correct = true, Feedback = "Luar biasa! Amanah dan menjaga diri dari hak orang lain adalah bukti nyata ketakwaan."}
+            }
+        }
+    }
+},
+
+Level4 = {
+    Title = "LEVEL 4: GHUNNAH CHALLENGE (Gua Suara Al-Qur'an)",
+    NPCName = "Qari Bilal",
+    Intro = "Selamat datang di Gua Suara Al-Qur'an! Di sini kita belajar Hukum Bacaan GHUNNAH. Ghunnah artinya dengung yang keluar dari pangkal hidung (khaisyum). Hukum ini terjadi apabila ada huruf Nun Bertasydid (نّ) atau Mim Bertasydid (مّ). Panjang bacaannya adalah 2 harakat (ketukan).",
+    Stones = {
+        {
+            Id = 1,
+            Word = "إِنَّ (Inna)",
+            Question = "Perhatikan lafaz إِنَّ. Huruf bertasydid apakah yang menyebabkan bacaan Ghunnah pada kata tersebut?",
+            Options = {"Nun Bertasydid (نّ)", "Mim Bertasydid (مّ)", "Lam Bertasydid (لّ)"},
+            Answer = 1,
+            ToneType = "NUN",
+            Explanation = "Tepat! Pada kata إِنَّ terdapat huruf Nun Bertasydid (نّ) yang dibaca berdengung selama 2 harakat."
+        },
+        {
+            Id = 2,
+            Word = "ثُمَّ (Tsumma)",
+            Question = "Perhatikan lafaz ثُمَّ. Mengapa kata ini termasuk hukum bacaan Ghunnah?",
+            Options = {"Karena berharakat dhammah", "Karena terdapat Mim Bertasydid (مّ)", "Karena berada di awal ayat"},
+            Answer = 2,
+            ToneType = "MIM",
+            Explanation = "Benar! Terdapat huruf Mim Bertasydid (مّ) yang wajib dibaca dengung dari rongga hidung."
+        },
+        {
+            Id = 3,
+            Word = "النَّاسُ (An-Naasu)",
+            Question = "Dari manakah tempat keluarnya suara dengung (Ghunnah) saat membaca النَّاسُ?",
+            Options = {"Ujung tenggorokan", "Rongga hidung (Khaisyum)", "Dua bibir bagian luar"},
+            Answer = 2,
+            ToneType = "NUN",
+            Explanation = "MasyaAllah! Suara ghunnah keluar dari pangkal rongga hidung yang disebut Khaisyum."
+        },
+        {
+            Id = 4,
+            Word = "أَمَّا (Ammaa)",
+            Question = "Berapa harakatkah panjang dengung bacaan Ghunnah pada lafaz أَمَّا?",
+            Options = {"1 harakat (cepat)", "2 harakat (ditahan sejenak)", "6 harakat (sangat panjang)"},
+            Answer = 2,
+            ToneType = "MIM",
+            Explanation = "Tepat sekali! Panjang bacaan ghunnah adalah 2 harakat."
+        },
+        {
+            Id = 5,
+            Word = "Uji Pendengaran Ghunnah",
+            Question = "Manakah di antara pasangan kata berikut yang KEDUANYA mengandung hukum bacaan Ghunnah?",
+            Options = {
+                "إِنَّ dan ثُمَّ",
+                "الْحَمْدُ dan رَبِّ",
+                "مَالِكِ dan يَوْمِ"
+            },
+            Answer = 1,
+            ToneType = "BOTH",
+            Explanation = "Sempurna! إِنَّ memiliki Nun tasydid (نّ) dan ثُمَّ memiliki Mim tasydid (مّ)."
+        }
+    }
+},
+
+Level5 = {
+    Title = "LEVEL 5: FINAL MISSION - THE TRUE MUTTAQIN",
+    NPCName = "Dewan Ulama",
+    Questions = {
+        {
+            Q = "1. Pengertian takwa yang paling tepat adalah...",
+            Options = {
+                "Menjalankan perintah Allah Swt. dan menjauhi larangan-Nya dengan penuh kesadaran dan keikhlasan",
+                "Hanya membaca Al-Qur'an di bulan Ramadan saja",
+                "Menghindari pergaulan dengan semua orang",
+                "Melakukan kebaikan agar dipuji oleh manusia"
+            },
+            Answer = 1,
+            Explanation = "Takwa adalah sikap menjaga diri dengan menaati perintah Allah dan menjauhi larangan-Nya secara sadar dan ikhlas."
+        },
+        {
+            Q = "2. Dalam QS. Ali Imran ayat 102, Allah memerintahkan orang beriman untuk bertakwa dengan...",
+            Options = {
+                "Sekadarnya saja",
+                "Sebenar-benar takwa (حَقَّ تُقَاتِهِ)",
+                "Ketika sedang mendapat musibah",
+                "Jika ada waktu luang"
+            },
+            Answer = 2,
+            Explanation = "Lafaz 'haqqa tuqaatih' berarti sebenar-benar takwa kepada-Nya."
+        },
+        {
+            Q = "3. Pesan penutup dalam QS. Ali Imran ayat 102 mengajarkan kita agar menjaga iman sampai...",
+            Options = {
+                "Lulus sekolah",
+                "Menjadi kaya raya",
+                "Akhir hayat (mati dalam keadaan Muslim)",
+                "Usia tua saja"
+            },
+            Answer = 3,
+            Explanation = "'Walaa tamuutunna illaa wa antum muslimuun' berarti janganlah kamu mati kecuali dalam keadaan Muslim."
+        },
+        {
+            Q = "4. Siapakah yang diseru oleh Allah Swt. pada awal QS. Luqman ayat 33?",
+            Options = {
+                "Seluruh umat manusia (يَا أَيُّهَا النَّاسُ)",
+                "Hanya penduduk Makkah",
+                "Para nabi dan rasul saja",
+                "Orang-orang kaya"
+            },
+            Answer = 1,
+            Explanation = "'Yaa ayyuhan-naas' bermakna Wahai seluruh manusia."
+        },
+        {
+            Q = "5. Kandungan QS. Luqman ayat 33 menjelaskan bahwa pada hari kiamat...",
+            Options = {
+                "Orang tua dapat menanggung seluruh dosa anaknya",
+                "Seorang bapak tidak dapat menolong anaknya dan anak tidak dapat menolong bapaknya sedikit pun",
+                "Harta benda dapat menebus kesalahan manusia",
+                "Semua orang akan saling membantu"
+            },
+            Answer = 2,
+            Explanation = "Setiap individu bertanggung jawab penuh atas amal perbuatannya sendiri di hadapan Allah Swt."
+        },
+        {
+            Q = "6. Apa arti kata 'Al-Gharur' (الْغَرُورُ) pada akhir QS. Luqman ayat 33?",
+            Options = {
+                "Penipu (setan yang memperdaya manusia dalam menaati Allah)",
+                "Kebahagiaan surga",
+                "Ilmu pengetahuan yang luas",
+                "Saudara kandung"
+            },
+            Answer = 1,
+            Explanation = "Al-Gharur adalah penipu (setan) yang membuat manusia lalai dari ketaatan kepada Allah."
+        },
+        {
+            Q = "7. Hukum bacaan Ghunnah terjadi apabila terdapat huruf...",
+            Options = {
+                "Nun bertasydid (نّ) atau Mim bertasydid (مّ)",
+                "Alif lam qamariyah",
+                "Qalqalah sugra",
+                "Mad thabi'i"
+            },
+            Answer = 1,
+            Explanation = "Ghunnah berlaku pada huruf Nun tasydid (نّ) dan Mim tasydid (مّ)."
+        },
+        {
+            Q = "8. Berapa harakat panjang bacaan dengung pada hukum Ghunnah?",
+            Options = {
+                "1 harakat",
+                "2 harakat",
+                "4 harakat",
+                "5 harakat"
+            },
+            Answer = 2,
+            Explanation = "Bacaan ghunnah dibaca berdengung dari rongga hidung sepanjang 2 harakat."
+        },
+        {
+            Q = "9. Manakah lafaz di bawah ini yang mengandung bacaan Ghunnah dengan huruf Mim bertasydid?",
+            Options = {
+                "النَّاسُ",
+                "إِنَّ",
+                "ثُمَّ",
+                "الْكَوْثَرُ"
+            },
+            Answer = 3,
+            Explanation = "Lafaz ثُمَّ (tsumma) mengandung huruf Mim bertasydid (مّ)."
+        },
+        {
+            Q = "10. Andi menemukan uang milik temannya yang jatuh di kelas, lalu segera mengembalikannya. Sikap Andi mencerminkan...",
+            Options = {
+                "Perilaku takwa karena sadar Allah selalu mengawasi",
+                "Sikap ingin pamer di depan kelas",
+                "Ketakutan terhadap teman",
+                "Perilaku terpedaya oleh dunia"
+            },
+            Answer = 1,
+            Explanation = "Mengembalikan barang temuan adalah bukti sifat amanah dan takwa kepada Allah Swt."
+        }
+    }
+}
+
